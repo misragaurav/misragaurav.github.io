@@ -58,10 +58,10 @@
 <h2 id="applied-to-emotion-in-a-language-model">Applied to emotion in a language model</h2>
 <p><a href="emotion-instruments.html">The emotion-readouts project</a> runs this check on two published instruments for reading emotion from a model&rsquo;s activations, plus a trained linear probe:</p>
 <ul>
-<li><strong>Convergent:</strong> the two published instruments agree only moderately about the same emotion (0.47).</li>
-<li><strong>Discriminant:</strong> one of them, the emotion-word score, fails. Its scores for different emotions correlate 0.47 with each other, as high as its agreement with the other instruments on the same emotion.</li>
-<li><strong>Specificity:</strong> every distress instrument responds to intense but unemotional passages, at 43% to 50% of its response to distress.</li>
-<li><strong>Specificity again, with the words held fixed:</strong> when the control is the same scene, word for word, happening to a mannequin instead of a person, the ranking of the instruments reverses. The emotion-word score separates the two in 88% of scenes, the emotion vectors in only 59%. Which instrument looks specific depends on the control.</li>
+<li><strong>Convergent:</strong> the two published instruments agree only moderately about the same emotion (0.52).</li>
+<li><strong>Discriminant:</strong> both pass, but one of them, the emotion-word score, has a large shared component. Its scores for different emotions correlate 0.37 with each other, against 0.60 for its agreement with the other instruments on the same emotion.</li>
+<li><strong>Specificity:</strong> every distress instrument responds to intense but unemotional passages, at 41% to 48% of its response to distress.</li>
+<li><strong>Specificity again, with the words held fixed:</strong> when the control is the same scene, word for word, happening to a mannequin instead of a person, the ranking of the instruments reverses. The emotion-word score separates the two in 75% of scenes, the emotion vectors in 62%, not clearly above chance. Which instrument looks specific depends on the control.</li>
 </ul>
 <p>None of this says the instruments are wrong. It says what each one can be trusted to mean, which is the question that matters before anyone acts on a reading, for example in deciding whether a model is in distress.</p>
 <p><strong>Further reading.</strong> Campbell, D. T., &amp; Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. <em>Psychological Bulletin</em>, 56(2), 81–105.</p>

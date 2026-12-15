@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two ways to read emotion inside a language model: eighteen models · Gaurav Misra</title>
-<meta name="description" content="I ran my emotion-readout tests, built on one model, on eighteen small open models. The two published instruments agree only moderately in all of them, almost no distress reading is specific, and with the words held fixed the meaning is still readable. Steering with the distress direction does more than a random push of the same size in every model on average, but only by a little.">
+<meta name="description" content="I ran my emotion-readout tests, built on one model, on eighteen small open models. The two published instruments agree only moderately in all of them, no distress reading is specific, and with the words held fixed the meaning is still readable. Steering with the distress direction does more than a random push of the same size in 17 of 18 models, but in most of them only by a little.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
@@ -24,16 +24,16 @@
 <div class="content">
 <p class="lead">My <a href="emotion-instruments.html">emotion-readouts study</a> tested two published ways of reading emotion from a language model's activations on one model, Gemma 3 4B, the way a brain signature of pain is tested: do two instruments that claim to measure the same thing agree, and does a "distress" reading respond to distress or to anything intense? One model cannot tell you what is typical. So I ran the same stimuli, instruments and analysis code, changing nothing but the layer (fixed by the same rule), on eighteen open-weights models from 0.27 to 7.3 billion weights.</p>
 
-<div class="note"><strong>Short version.</strong> Most of what I found in Gemma holds across all eighteen models. The two published instruments agree only moderately, and intense but unemotional passages produce about half of a distress reading's response to real distress. With the words held fixed, whether a scene is pleasant or unpleasant is still readable in every model. Gemma's best result does not generalise: in most models the distress readings cannot tell a scene in which someone who matters is hurt from the same words with a mannequin. Steering with the distress direction makes a model's answers less pleasant than a random push of the same size in every model on average, but by less than half a point on a 9-point scale.</div>
+<div class="note"><strong>Short version.</strong> Most of what I found in Gemma holds across all eighteen models. The two published instruments agree only moderately, and intense but unemotional passages produce nearly half of a distress reading's response to real distress. With the words held fixed, whether a scene is pleasant or unpleasant is still readable in every model. The hardest control holds up only for the emotion-word score: in most models the other distress readings cannot tell a scene in which someone who matters is hurt from the same words with a mannequin. Steering with the distress direction makes a model's answers less pleasant than a random push of the same size in 17 of 18 models, but by less than half a point on a 9-point scale on average. Gemma 3 4B is the exception, at more than two points.</div>
 
 <p class="report-link"><strong>Full report.</strong> <a href="reports/emotion-readouts-eighteen-models-report.html">Read the report</a>: what was run, a check that the code reproduces the Gemma study, every model at its reference layer in one table, the steering results model by model, and interactive figures.</p>
 
 <h2 id="what-was-the-same-for-every-model">What was the same for every model</h2>
 <ul>
 <li><strong>The stimuli.</strong> The 384 passages of round 1 (eight emotions, neutral, and three kinds of intense but unemotional control: urgent, loud, surprising) and the 256 word-matched passages of round 2, in which eight versions of a scene contain exactly the same words.</li>
-<li><strong>The instruments.</strong> A, emotion vectors; B, emotion-word scores read through the model&rsquo;s own vocabulary; and C, a trained probe as a yardstick. Each is built on seven topics and tested on the eighth.</li>
+<li><strong>The instruments.</strong> A, emotion vectors, built from stories in the third and the first person; B, emotion-word scores read through the model&rsquo;s own vocabulary; and C, a trained probe as a yardstick. Each is built on seven topics and tested on the eighth.</li>
 <li><strong>The layer rule.</strong> Two thirds of the way through the model, the rule fixed in advance for Gemma.</li>
-<li><strong>The steering.</strong> Four directions (instrument A&rsquo;s distress direction, two directions built from word-identical scenes, and a random direction of the same size as a sham), each at four doses, while the model answers twelve neutral prompts. GPT Astra rated all 3,672 answers for pleasantness and intensity, blind to model, direction and dose.</li>
+<li><strong>The steering.</strong> Four directions (instrument A&rsquo;s distress direction, two directions built from word-identical scenes, and a random direction of the same size as a sham), each at four doses, while the model answers twelve neutral prompts. GPT Astra rated the answers for pleasantness and intensity, blind to model, direction and dose, in two rounds: each direction is compared with the sham rated alongside it. The unsteered and sham answers were rated in both rounds, word for word the same, and Astra gave the same pleasantness number 85% of the time.</li>
 </ul>
 <p>Before anything else, Gemma 3 4B was run again through the new code. Its numbers match the Gemma study&rsquo;s.</p>
 <h2 id="the-results">The results</h2>
@@ -48,13 +48,13 @@
 <tbody>
 <tr>
 <td>Do the two published instruments agree? (correlation, same emotion)</td>
-<td>0.39 (range 0.09 to 0.62)</td>
-<td>moderately</td>
+<td>0.52 (range 0.32 to 0.74)</td>
+<td>0.52</td>
 </tr>
 <tr>
 <td>How much of the distress response do intense but unemotional passages produce?</td>
-<td>A 47%, B 46%, C 43%</td>
-<td>about half</td>
+<td>A 43%, B 47%, C 43%</td>
+<td>41 to 48%</td>
 </tr>
 <tr>
 <td>With identical words, can pleasant be told from unpleasant?</td>
@@ -63,18 +63,18 @@
 </tr>
 <tr>
 <td>Distress, or the same scene with a mannequin? (chance 50%)</td>
-<td>B 56%, A 47%, C 42%</td>
-<td>B 88%</td>
+<td>B 69%, A 45%, C 42%</td>
+<td>B 75%, A 62%, C 72%</td>
 </tr>
 <tr>
 <td>Does the distress direction make answers less pleasant than a random push does?</td>
-<td>yes, in 18 of 18 on average; by 0.43 points at the top dose</td>
-<td>yes, in a narrow window</td>
+<td>yes, in 17 of 18; by 0.44 points at the top dose</td>
+<td>yes, by 1.1 to 2.4 points from dose 0.10 up</td>
 </tr>
 </tbody>
 </table>
-<p>Two things stand out. First, counting words does most of round 1&rsquo;s decoding (92% on eight emotions without looking at the model), which is why round 2 matters: with the words identical, the meaning is still in the activations of every model. Second, the hardest control fails almost everywhere. The distress readings of A and C rank the mannequin version higher than the real one in most models, so they do not track whether anyone who matters is hurt.</p>
-<p>The steering result is consistent but small. The distress direction lowers the rated pleasantness of the answers step by step as the dose rises, and a random push of the same size barely moves it. The difference is clear for a single model in seven of eighteen and never goes the other way. The two directions built from word-identical scenes, one from a bad outcome and one from a good one, are nearly the same direction in every model (as in Gemma), and steer the same way: what they carry is &ldquo;someone who matters is involved&rdquo;, not distress.</p>
+<p>Two things stand out. First, counting words does most of round 1&rsquo;s decoding (92% on eight emotions without looking at the model), which is why round 2 matters: with the words identical, the meaning is still in the activations of every model. Second, the hardest control fails for the emotion vectors and the probe. Their distress readings rank the mannequin version higher than the real one in most models, so they do not track whether anyone who matters is hurt. The emotion-word score B does better, above chance in 10 of 17 models.</p>
+<p>The steering result is consistent but small. The distress direction lowers the rated pleasantness of the answers step by step as the dose rises, and a random push of the same size barely moves it. The difference is clear for a single model in five of eighteen and never goes the other way. It does not grow with model size. The two directions built from word-identical scenes, one from a bad outcome and one from a good one, are nearly the same direction in every model (as in Gemma), and steer the same way: what they carry is &ldquo;someone who matters is involved&rdquo;, not distress.</p>
 <h2 id="what-it-does-and-does-not-show">What it does and does not show</h2>
 <p>It does not show that these models have no emotion-like representations: meaning that survives identical wording is readable in all of them, and a distress direction has a small causal effect on what they write. It shows that a reading from either published instrument should not be called a measure of a specific emotion in these models without two controls: one that holds the words fixed, and one that removes what is at stake.</p>
 </div>

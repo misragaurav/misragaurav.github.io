@@ -192,7 +192,7 @@ h2{font-size:23px} .step h3{font-size:17px} .step p{font-size:15px}
   <div class="node" style="max-width:760px"><b>Cached activations, one mean-pooled vector per passage per layer</b><span>Round 1: 341 passages. Round 2: 256 passages, whole passage and closing sentences.</span></div>
   <div class="arrow" style="margin-left:calc(min(760px,100%) / 2)"></div>
   <div class="fan">
-    <div class="node"><b>A · Emotion vectors</b><span>Per emotion: mean activity of its stories minus the mean over all emotions, with the top principal components of neutral-text activations projected out. Score = how far a passage points along it.</span></div>
+    <div class="node"><b>A · Emotion vectors</b><span>Per emotion: mean activity of its stories (third and first person) minus the mean over all emotions, with the top principal components of neutral-text activations projected out. Score = how far a passage points along it.</span></div>
     <div class="node"><b>B · Emotion-word scores</b><span>The residual stream projected through the unembedding matrix (logit lens): how much it favours each emotion's word list, standardised against neutral passages.</span></div>
     <div class="node"><b>C, C+ · Trained decoder</b><span>Linear probe (logistic regression), cross-validated on held-out topics. C+ also learns to reject the salience controls.</span></div>
     <div class="node"><b>W, W2 · Words alone</b><span>Bag-of-words and bigram classifiers. Never look inside the model.</span></div>
@@ -206,7 +206,6 @@ h2{font-size:23px} .step h3{font-size:17px} .step p{font-size:15px}
   <div class="fan">
     <div class="node"><b>Qwen2.5-7B</b><span>The planned rater, on my laptop. All 256 passages. 0 of 32 scenes pass.</span></div>
     <div class="node"><b>Qwen3-8B</b><span>A newer open model, on my laptop, "thinking" off. All 256 passages, plus comprehension questions. 3 pass.</span></div>
-    <div class="node"><b>Me</b><span>The 46 passages behind the 23 scenes Qwen3-8B failed on the dummy rule, in a spreadsheet. All 23 pass; 8 scenes pass all rules.</span></div>
     <div class="node"><b>GPT Astra</b><span>All 256, in a blind spreadsheet, read in batches of 32. All 32 pass.</span></div>
   </div>
   <p class="note">The raters never change the instruments or their scores; they only decide which scenes count. With GPT Astra every scene passes,
@@ -223,12 +222,12 @@ h2{font-size:23px} .step h3{font-size:17px} .step p{font-size:15px}
     <div class="row">
       <div class="node"><b>Layer 22</b><span>The steering vector is added to the residual stream before the next block, at every token position.</span></div>
       <div class="harrow"></div>
-      <div class="inj"><b>+ dose × direction</b><span>Dose 0.05 to 0.20 of the typical activity size there. Directions: round-1 distress (A), matched distress, matched elation, random (sham).</span></div>
+      <div class="inj"><b>+ dose × direction</b><span>Dose 0.05 to 0.20 of the typical activity size there. Directions: A's distress direction, matched distress, matched elation, random (sham).</span></div>
     </div>
     <div class="arrow half"></div>
     <div class="node"><b>Blocks 23 to 33, then the next word</b><span>Up to 60 tokens, greedy decoding.</span></div>
     <div class="arrow"></div>
-    <div class="node out"><b>Rated blind</b><span>Valence and arousal of the answer (Qwen2.5-7B and Qwen3-8B); a detector flags answers that collapse into repetition.</span></div>
+    <div class="node out"><b>Rated blind</b><span>Valence and arousal of the answer (GPT Astra, in two rounds, each with its own unsteered answers and sham); a detector flags answers that collapse into repetition.</span></div>
   </div>
   <p class="note">Why so little runs in parallel: there is one laptop GPU, and the models (Gemma and the raters) are loaded one at a time,
     so recording, rating and steering queue up. The rating scripts save each passage as they go and skip passages already rated,
